@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#176a58">
+  <link rel="icon" href="data:,">
+  <title>NQAS Prep Sabroom SDH</title>
+  <style>
+    :root{--ink:#18332f;--muted:#667873;--green:#176a58;--mint:#e8f4ed;--paper:#f5f7f3;--line:#dce5de;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}
+    .shell{max-width:1180px;margin:auto;padding:18px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800}.brand strong{font-size:18px}.brand small,.muted{color:var(--muted)}
+    .hero{background:linear-gradient(120deg,#123c36,#256a56);border-radius:20px;color:#fff;padding:26px 30px}.hero h1{margin:0 0 6px;font-size:34px}.hero p{margin:0;color:#d3e7dc}.nav{display:flex;gap:8px;margin:20px 0}.tab{border:0;background:transparent;color:var(--muted);font-weight:700;padding:10px 14px;border-radius:9px}.tab.active{background:#e2eee6;color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.span-6{grid-column:span 6}.card h2{font-size:17px;margin:0 0 3px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-head p{margin:0;color:var(--muted);font-size:13px}
+    .metric{display:flex;align-items:center;justify-content:space-between}.metric strong{font-size:28px}.progress{height:8px;background:#e9eeea;border-radius:8px;overflow:hidden;margin:12px 0}.progress i{height:100%;display:block;background:#25866c;border-radius:8px}
+    .domain{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}.domain:first-child{border-top:0}.pill{background:var(--mint);color:var(--green);border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}.button{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 13px;font-weight:650}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.soft{background:var(--mint);border-color:transparent;color:var(--green)}
+    .field{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;color:var(--ink);width:100%}.check{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:12px;margin:8px 0}.check>div{flex:1}.check small{display:block;color:var(--muted)}.task{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}.task small{display:block;color:var(--muted)}.hide{display:none!important}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}.modal-bg{position:fixed;inset:0;background:#10231fb0;display:none;align-items:center;justify-content:center;padding:20px}.modal-bg.open{display:flex}.modal{background:white;border-radius:16px;padding:22px;max-width:450px;width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123c36;color:white;padding:10px 16px;border-radius:10px;display:none}
+    @media(max-width:760px){.shell{padding:12px 13px 34px}.hero h1{font-size:24px}.span-8,.span-4,.span-6{grid-column:span 12}.nav{overflow:auto}.tab{white-space:nowrap}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand"><div class="logo">NQ</div><div><strong>NQAS Prep Sabroom SDH</strong><br><small>Facility quality, made manageable</small></div></div><button class="button" id="exportBtn">Export CSV</button></header>
+  <section class="hero"><h1>Sabroom SDH NQAS preparation</h1><p>One shared workspace for departments, evidence and improvement actions.</p></section>
+  <nav class="nav"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="assessment">14 department checklist</button><button class="tab" data-tab="tasks">Team action plan</button></nav>
+  <section id="overview" class="panel"><div class="grid">
+    <article class="card span-8"><div class="card-head"><div><h2>Assessment snapshot</h2><p>Rate each workbook checkpoint using the team evidence review.</p></div><span class="pill">Sabroom SDH</span></div>
+      <div class="metric"><span>Checklist self-review</span><strong><span id="score">0</span><small style="font-size:14px;color:var(--muted)">%</small></strong></div><div class="progress"><i id="scoreBar" style="width:0%"></i></div><div class="muted" id="scoreCaption">0 of 0 checklist points rated</div><div id="departmentOverview"></div></article>
+    <article class="card span-4"><div class="card-head"><div><h2>Preparation plan</h2><p>Small, trackable next steps.</p></div><button class="button soft" id="addTaskBtn">＋ Add</button></div><div id="taskPreview"></div></article>
+  </div></section>
+  <section id="assessment" class="panel hide"><div class="grid"><article class="card span-12"><div class="card-head"><div><h2>Integrated CHC checklist</h2><p>Preparation checklist. Verify applicability and official scoring with current NQAS guidance.</p></div></div>
+    <select id="departmentSelect" class="field" style="max-width:320px;margin-bottom:12px"></select><div id="checklist"></div></article></div></section>
+  <section id="tasks" class="panel hide"><div class="grid"><article class="card span-12"><div class="card-head"><div><h2>Team action plan</h2><p>Assign owners and due dates.</p></div><button class="button primary" id="addTaskBtn2">＋ Add action</button></div><div id="taskList"></div></article></div></section>
+  <p class="footer">NQAS Prep Sabroom SDH · Local preparation workspace</p>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle">Add action</h2><div id="modalBody"></div><div class="modal-actions"><button class="button" id="cancelBtn">Cancel</button><button class="button primary" id="saveBtn">Save</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="checklist-data.js"></script>
+<script>
+const seed={tasks:[{text:"Confirm applicable NQAS checklist and facility scope",owner:"Quality team",due:"",done:false},{text:"Review patient rights display and consent records",owner:"",due:"",done:false}],marks:{},department:"Emergency"};
+let state;try{state=JSON.parse(localStorage.getItem("nqas-sabroom-v1"))||seed}catch(e){state=seed}
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){localStorage.setItem("nqas-sabroom-v1",JSON.stringify(state));render()}
+function toast(text){let t=$(".toast");t.textContent=text;t.style.display="block";setTimeout(()=>t.style.display="none",2000)}
+function departmentName(d){return d.replace("_"," · ")}
+function render(){
+  let all=window.NQAS_CHECKLIST.flatMap(d=>d.items),rated=0,points=0,max=0;
+  all.forEach(x=>{for(let d of window.NQAS_CHECKLIST){let v=state.marks[d.name+"|"+x.id];if(v==="0"||v==="1"||v==="2"){rated++;points+=+v;max+=2}else if(v==="NA")rated++}});let pct=max?Math.round(points/max*100):0;
+  $("#score").textContent=pct;$("#scoreBar").style.width=pct+"%";$("#scoreCaption").textContent=rated+" of "+all.length+" checklist points rated";
+  $("#departmentOverview").innerHTML=window.NQAS_CHECKLIST.map(d=>{let count=d.items.filter(x=>{let v=state.marks[d.name+"|"+x.id];return v==="0"||v==="1"||v==="2"||v==="NA"}).length;return `<div class="domain"><strong>${esc(departmentName(d.name))}</strong><span class="muted">${count}/${d.items.length} rated</span></div>`}).join("");
+  renderTasks();renderChecklist();
+}
+function renderTasks(){let html=state.tasks.length?state.tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><label>${esc(t.text)}<small>${esc(t.owner||"No owner")} ${t.due?"· Due "+esc(t.due):""}</small></label></div>`).join(""):"<p class='muted'>No actions yet.</p>";$("#taskPreview").innerHTML=html;$("#taskList").innerHTML=html;document.querySelectorAll("[data-task]").forEach(c=>c.onchange=()=>{state.tasks[+c.dataset.task].done=c.checked;persist()})}
+function renderChecklist(){let select=$("#departmentSelect"),old=select.value||state.department;select.innerHTML=window.NQAS_CHECKLIST.map(d=>`<option value="${esc(d.name)}">${esc(departmentName(d.name))}</option>`).join("");if([...select.options].some(o=>o.value===old))select.value=old;state.department=select.value;select.onchange=()=>{state.department=select.value;renderChecklist()};
+  let d=window.NQAS_CHECKLIST.find(x=>x.name===state.department)||window.NQAS_CHECKLIST[0];$("#checklist").innerHTML=d.items.map(x=>{let k=d.name+"|"+x.id,v=state.marks[k]||"";return `<div class="check"><div><strong>${esc(x.reference)} · ${esc(x.measurableElement)}</strong><small>${esc(x.checkpoint)}</small><small><b>Method:</b> ${esc(x.assessmentMethod)} · <b>Verification:</b> ${esc(x.verification)}</small></div><select class="field" style="width:150px" data-mark="${esc(k)}"><option value="">Not assessed</option><option value="0" ${v==="0"?"selected":""}>0 · Not in place</option><option value="1" ${v==="1"?"selected":""}>1 · Partially</option><option value="2" ${v==="2"?"selected":""}>2 · Fully</option><option value="NA" ${v==="NA"?"selected":""}>N/A</option></select></div>`}).join("");document.querySelectorAll("[data-mark]").forEach(s=>s.onchange=()=>{s.value?state.marks[s.dataset.mark]=s.value:delete state.marks[s.dataset.mark];persist()})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hide",p.id!==b.dataset.tab));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));});
+let modalSave=()=>{};function openTask(){ $("#modalTitle").textContent="Add preparation action";$("#modalBody").innerHTML=`<label>Action<input class="field" id="taskText"></label><p><label>Owner<input class="field" id="taskOwner"></label></p><label>Due date<input class="field" type="date" id="taskDue"></label>`;modalSave=()=>{let text=$("#taskText").value.trim();if(!text)return toast("Enter an action");state.tasks.unshift({text,owner:$("#taskOwner").value.trim(),due:$("#taskDue").value,done:false});persist();toast("Action added")};$("#modalBg").classList.add("open")}
+$("#addTaskBtn").onclick=openTask;$("#addTaskBtn2").onclick=openTask;$("#cancelBtn").onclick=()=>$("#modalBg").classList.remove("open");$("#saveBtn").onclick=()=>{modalSave();$("#modalBg").classList.remove("open")};
+$("#exportBtn").onclick=()=>{let rows=["Department,Reference,Area,Checkpoint,Team Rating"];window.NQAS_CHECKLIST.forEach(d=>d.items.forEach(x=>rows.push([departmentName(d.name),x.reference,x.area,x.checkpoint,state.marks[d.name+"|"+x.id]||"Not assessed"].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","))));let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="nqas-sabroom-checklist.csv";a.click();URL.revokeObjectURL(a.href)};
+render();
+</script>
+</body>
+</html>
